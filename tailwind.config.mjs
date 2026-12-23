@@ -9,9 +9,13 @@ export default {
         'light-bg': '#fafaf9',
         'light-bg-alt': '#f3f3f1',
         'text-secondary': '#5a5a5a',
-        'text-tertiary': '#8a8a8a',
+        'text-tertiary': '#6b6b6b',
         'text-light': '#f1f5f9',
-        'accent': '#c4b5fd',
+        'accent': '#c4b5fd', // decorative lavender only (1.85:1 on white: never for text)
+        'ink': '#7256A8', // accessible accent text (5.81:1 on white)
+        'ink-hover': '#5F4B8B', // 7.33:1
+        'lavender-soft': '#ede9fe',
+        'lavender-bg': '#f5f3ff',
         'accent-hover': '#b4a5ed',
         'divider': '#e8e8e6',
       },

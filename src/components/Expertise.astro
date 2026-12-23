@@ -1,0 +1,86 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const ro = lang === 'ro';
+
+type Row = { group: string; items: string };
+type Block = { heading: string; rows: Row[] };
+
+const c = ro
+  ? {
+      title: 'Competențe tehnice',
+      blocks: [
+        {
+          heading: 'Experiență profesională',
+          rows: [
+            { group: 'Backend', items: 'PHP 8.x (și legacy 5.3/5.6), Laravel, Lumen, Symfony, Phalcon, API-uri REST, OpenAPI, JWT, microservicii' },
+            { group: 'Date și căutare', items: 'MySQL (EXPLAIN, indexare), Doctrine, Eloquent, Solr, Memcached' },
+            { group: 'Livrare și calitate', items: 'Docker, Linux, Git, GitLab CI/CD, Jenkins, PHPUnit, code review' },
+            { group: 'Frontend', items: 'JavaScript, Ext JS, jQuery; Angular și TypeScript la nivel de bază' },
+            { group: 'Dezvoltare asistată de AI', items: 'Claude Code, ChatGPT; fiecare modificare generată este revizuită și verificată' },
+          ],
+        },
+        {
+          heading: 'Proiecte personale',
+          rows: [
+            { group: 'Mesagerie și cache', items: 'RabbitMQ, Symfony Messenger, Redis, DynamoDB Local' },
+            { group: 'Integritatea datelor', items: 'PostgreSQL: constrângeri, triggere PL/pgSQL, blocări pe rând, chei de idempotență' },
+            { group: 'Full-stack', items: 'Laravel cu Inertia.js, React, TypeScript' },
+            { group: 'Aplicații AI', items: 'Python, FastAPI, Pydantic, LangChain, Gemini' },
+            { group: 'Dezvoltare cu agenți AI', items: 'Claude Code (subagenți, skills, hooks, MCP), Superpowers; specificații și planuri aprobate, limite de permisiuni, review independent' },
+            { group: 'Calitate', items: 'PHPStan nivel 8, pytest, Playwright MCP, auditul dependențelor, GitHub Actions' },
+          ],
+        },
+      ] as Block[],
+    }
+  : {
+      title: 'Technical expertise',
+      blocks: [
+        {
+          heading: 'Professional experience',
+          rows: [
+            { group: 'Backend', items: 'PHP 8.x (legacy 5.3/5.6), Laravel, Lumen, Symfony, Phalcon, REST APIs, OpenAPI, JWT, microservices' },
+            { group: 'Data & search', items: 'MySQL (EXPLAIN, indexing), Doctrine, Eloquent, Solr, Memcached' },
+            { group: 'Delivery & quality', items: 'Docker, Linux, Git, GitLab CI/CD, Jenkins, PHPUnit, code review' },
+            { group: 'Frontend', items: 'JavaScript, Ext JS, jQuery; basic Angular and TypeScript' },
+            { group: 'AI-assisted development', items: 'Claude Code, ChatGPT; every generated change reviewed and verified' },
+          ],
+        },
+        {
+          heading: 'Personal projects',
+          rows: [
+            { group: 'Messaging & caching', items: 'RabbitMQ, Symfony Messenger, Redis, DynamoDB Local' },
+            { group: 'Data integrity', items: 'PostgreSQL: constraints, PL/pgSQL triggers, row-level locking, idempotency keys' },
+            { group: 'Full-stack', items: 'Laravel with Inertia.js, React, TypeScript' },
+            { group: 'AI applications', items: 'Python, FastAPI, Pydantic, LangChain, Gemini' },
+            { group: 'Agentic development', items: 'Claude Code (subagents, skills, hooks, MCP), Superpowers; approved specs and plans, permission boundaries, independent review' },
+            { group: 'Quality', items: 'PHPStan level 8, pytest, Playwright MCP, dependency auditing, GitHub Actions' },
+          ],
+        },
+      ] as Block[],
+    };
+---
+
+<section id="expertise" class="container-page py-16 md:py-24" aria-labelledby="expertise-title">
+  <h2 id="expertise-title" class="eyebrow">{c.title}</h2>
+  <div class="mt-8 grid lg:grid-cols-2 gap-x-12 gap-y-10">
+    {c.blocks.map((b) => (
+      <div>
+        <h3 class="font-sans font-semibold text-[13px] tracking-[0.06em] uppercase text-text-tertiary">{b.heading}</h3>
+        <dl class="mt-3 divide-y divide-divider border-y border-divider">
+          {b.rows.map((r) => (
+            <div class="py-3 grid sm:grid-cols-[170px_1fr] gap-0.5 sm:gap-6">
+              <dt class="font-semibold text-navy-text text-[15px]">{r.group}</dt>
+              <dd class="text-[15px] text-text-secondary leading-relaxed">{r.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,100 +1,131 @@
 ---
 import { Image } from 'astro:assets';
-import portraitImg from '../assets/portrait-me.png';
+import portrait from '../assets/portrait-me.png';
+import { site, type Lang } from '../data/site';
+import { icons } from '../data/icons';
 
 interface Props {
-  lang?: 'en' | 'ro';
+  lang?: Lang;
 }
 
 const { lang = 'en' } = Astro.props;
+const ro = lang === 'ro';
+const cv = site.cv[lang];
 
-const content = lang === 'ro' ? {
-  greeting: 'Salut, eu sunt',
-  name: 'Crina Seiche',
-  title: 'Senior Software Engineer',
-  description: 'Transform cerințele de afaceri în aplicații web, susținute de 15+ ani de experiență în software development.',
-  primaryBtn: 'Vezi Experiența',
-  secondaryBtn: 'Hai să vorbim',
-  portraitAlt: 'Crina Seiche, Senior Software Engineer',
-} : {
-  greeting: 'Hello, I\'m',
-  name: 'Crina Seiche',
-  title: 'Senior Software Engineer',
-  description: 'I turn business requirements into web applications, backed by 15+ years of software development experience.',
-  primaryBtn: 'View Experience',
-  secondaryBtn: 'Let\'s Talk',
-  portraitAlt: 'Crina Seiche, Senior Software Engineer',
-};
+const c = ro
+  ? {
+      location: 'Oradea, România',
+      availability: 'Disponibilă imediat',
+      title: 'Senior Software Engineer',
+      focus: 'PHP, Laravel și Symfony · API-uri și microservicii · Modernizarea aplicațiilor legacy',
+      ai: 'Dezvoltare asistată de AI și cu agenți AI',
+      description: 'Am peste zece ani de experiență în dezvoltarea de aplicații PHP complexe, de la modernizarea sistemelor existente până la microservicii și integrări. Folosesc instrumente și agenți AI în procesul de dezvoltare, asumându-mi responsabilitatea pentru arhitectură, implementare și calitatea soluțiilor.',
+      prefsLabel: 'Preferințe de lucru',
+      prefs: ['Prefer munca remote', 'Hibrid sau la birou, în Oradea', 'Deplasări ocazionale', 'Angajare sau contract B2B'],
+      cv: 'Descarcă CV',
+      projects: 'Vezi proiectele',
+      contact: 'Contactează-mă',
+    }
+  : {
+      location: 'Oradea, Romania',
+      availability: 'Available immediately',
+      title: 'Senior Software Engineer',
+      focus: 'PHP, Laravel & Symfony · APIs & Microservices · Legacy Modernization',
+      ai: 'AI-Assisted & Agentic Development',
+      description: 'Over a decade of experience building business-critical PHP applications, from legacy modernization to microservices and complex integrations. I combine hands-on software engineering with AI-assisted and agentic development, taking ownership of architecture, implementation and quality.',
+      prefsLabel: 'Working preferences',
+      prefs: ['Remote preferred', 'Hybrid or on-site in Oradea', 'Occasional business travel', 'Employment or B2B contract'],
+      cv: 'Download CV',
+      projects: 'View Projects',
+      contact: 'Get in touch',
+    };
+
+const base = ro ? '/ro/' : '/';
+const social = [
+  { label: 'GitHub', href: site.github, icon: icons.github },
+  { label: 'LinkedIn', href: site.linkedin, icon: icons.linkedin },
+  { label: 'Email', href: `mailto:${site.email}`, icon: icons.mail },
+];
 ---
 
-<section class="pt-24 md:pt-28 pb-4 md:pb-6 bg-white text-navy-text flex items-center relative overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-    <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
-      <!-- Left Column: Text -->
-      <div class="flex flex-col justify-start">
-        <!-- Greeting (small caps, gray) -->
-        <p class="text-sm md:text-base font-sans font-medium text-text-tertiary mb-6 tracking-widest uppercase">
-          {content.greeting}
+<section class="container-page pt-10 pb-16 md:pt-14 md:pb-20" aria-labelledby="hero-name">
+  <div class="grid md:grid-cols-[minmax(0,1fr)_228px] lg:grid-cols-[minmax(0,1fr)_300px] gap-10 lg:gap-14 items-start">
+    <div>
+      <div class="flex items-center gap-4">
+        <!-- Mobile: compact round portrait -->
+        <Image
+          src={portrait}
+          alt=""
+          widths={[76, 152, 228]}
+          sizes="76px"
+          class="md:hidden w-[76px] h-[76px] rounded-full object-cover object-top bg-lavender-bg ring-4 ring-lavender-soft shrink-0"
+          loading="eager"
+        />
+        <p class="text-[12px] tracking-[0.12em] uppercase text-text-tertiary flex flex-col md:flex-row md:items-center gap-x-3 gap-y-1">
+          <span>{c.location}</span>
+          <span class="hidden md:inline text-divider" aria-hidden="true">|</span>
+          <span class="flex items-center gap-2 text-navy-text">
+            <span class="w-2 h-2 rounded-full bg-emerald-600" aria-hidden="true"></span>{c.availability}
+          </span>
         </p>
-
-        <!-- Name (serif, large, bold) -->
-        <h1 class="text-6xl md:text-7xl lg:text-8xl font-serif font-bold text-navy-text mb-3 leading-tight">
-          {content.name}
-        </h1>
-
-        <!-- Title (serif, accent color, italic style) -->
-        <p class="text-4xl md:text-5xl font-serif font-normal text-accent italic mb-6">
-          {content.title}
-        </p>
-
-        <!-- Separator -->
-        <div class="w-12 h-0.5 bg-navy-text mb-6"></div>
-
-        <!-- Description -->
-        <p class="text-base md:text-base text-text-secondary mb-10 leading-relaxed max-w-lg">
-          {content.description}
-        </p>
-
-        <!-- Buttons -->
-        <div class="flex flex-col sm:flex-row gap-4 mb-12">
-          <a href={`#work`} class="btn btn-primary text-center sm:text-left">
-            {content.primaryBtn} →
-          </a>
-          <a href={`#contact`} class="btn btn-secondary text-center sm:text-left">
-            {content.secondaryBtn}
-          </a>
-        </div>
-
       </div>
 
-      <!-- Right Column: Portrait -->
-      <div class="hidden md:flex flex-col items-center justify-center relative h-full">
-        <div class="relative w-full max-w-sm">
-          <!-- Portrait -->
-          <div class="rounded-lg overflow-hidden">
-            <Image
-              src={portraitImg}
-              alt={content.portraitAlt}
-              class="w-full h-auto object-cover"
-              loading="eager"
-              quality={85}
-            />
-          </div>
-        </div>
+      <h1 id="hero-name" class="mt-5 font-serif font-semibold text-navy-text text-[3rem] md:text-[4.25rem] lg:text-[4.5rem] leading-[1.02]">
+        {site.name}
+        <span class="block mt-3 font-serif italic font-normal text-[1.6rem] md:text-[2.1rem] leading-tight text-ink">{c.title}</span>
+      </h1>
+
+      <p class="mt-5 text-[15px] font-medium text-navy-text">{c.focus}</p>
+      <p class="mt-2 flex items-start gap-2 text-[15px] font-medium text-ink-hover">
+        <span class="w-2 h-2 mt-[7px] shrink-0 rotate-45 bg-ink" aria-hidden="true"></span>{c.ai}
+      </p>
+      <p class="mt-4 text-[17px] leading-relaxed text-text-secondary max-w-[660px]">{c.description}</p>
+
+      <ul class="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-2 max-w-[520px] text-[14px] text-text-secondary" aria-label={c.prefsLabel}>
+        {c.prefs.map((p) => (
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>{p}</li>
+        ))}
+      </ul>
+
+      <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+        {cv ? (
+          <>
+            <a href={cv} class="btn-primary justify-center" type="application/pdf" hreflang="en" download="Crina_Seiche_CV.pdf">{c.cv} <span aria-hidden="true">↓</span></a>
+            <a href={`${base}#projects`} class="btn-secondary justify-center">{c.projects} <span aria-hidden="true">→</span></a>
+          </>
+        ) : (
+          <>
+            <a href={`${base}#projects`} class="btn-primary justify-center">{c.projects} <span aria-hidden="true">→</span></a>
+            <a href={`${base}#contact`} class="btn-secondary justify-center">{c.contact}</a>
+          </>
+        )}
+        <ul class="flex items-center gap-1 -ml-2.5 sm:ml-1">
+          {social.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                aria-label={s.label}
+                class="block p-2.5 text-text-secondary hover:text-ink"
+                {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current" aria-hidden="true"><path d={s.icon} /></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
 
-    <!-- Mobile Portrait -->
-    <div class="md:hidden mt-12 relative max-w-sm mx-auto">
-      <div class="rounded-lg overflow-hidden">
-        <Image
-          src={portraitImg}
-          alt={content.portraitAlt}
-          class="w-full h-auto object-cover"
-          loading="eager"
-          quality={85}
-        />
-      </div>
+    <!-- Tablet/desktop portrait: 228px tablet, 300px desktop; top aligned with the name -->
+    <div class="hidden md:block w-[228px] lg:w-[300px] md:mt-[38px]">
+      <Image
+        src={portrait}
+        alt="Crina Seiche"
+        widths={[228, 300, 456, 600]}
+        sizes="(min-width: 1024px) 300px, 228px"
+        class="rounded-2xl bg-lavender-bg w-full h-auto"
+        loading="eager"
+      />
     </div>
   </div>
 </section>
