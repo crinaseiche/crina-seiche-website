@@ -13,11 +13,11 @@ A bilingual personal portfolio website built with modern web technologies, showc
 - **SEO** - Canonical + hreflang, Open Graph/Twitter image, JSON-LD, sitemap, robots.txt
 
 ## 🛠️ Tech Stack
-- **Framework:** Astro 4.16.19
-- **Styling:** Tailwind CSS 3.4.1
+- **Framework:** Astro 7
+- **Styling:** Tailwind CSS 3 (via PostCSS, `postcss.config.mjs`)
 - **Fonts:** Crimson Text (serif), Inter (sans-serif)
 - **Deployment:** Cloudflare Pages
-- **Node.js:** 18+
+- **Node.js:** 24 (pinned in `.nvmrc`; Astro 7 needs 22.23.4 or newer)
 
 ## 🤖 AI-Assisted Development
 Built with AI-augmented development using **Claude Code**, combining human direction with AI implementation for rapid iteration and problem-solving.
