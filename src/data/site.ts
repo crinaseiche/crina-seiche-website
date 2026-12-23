@@ -12,12 +12,13 @@ export const site = {
   ogImage: '/og-image.png',
 
   /**
-   * CV download. Leave a language as `null` until an approved, current PDF exists:
-   * the "Download CV" buttons only render when a path is set.
+   * CV download: the approved English PDF in `public/`, offered on both language versions.
+   * Set a language to `null` to hide its "Download CV" buttons. When the CV changes,
+   * replace public/Crina_Seiche_CV.pdf with the new approved PDF (same file name).
    */
   cv: {
-    en: null,
-    ro: null,
+    en: '/Crina_Seiche_CV.pdf',
+    ro: '/Crina_Seiche_CV.pdf',
   } as Record<Lang, string | null>,
 };
 
