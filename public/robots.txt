@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crinaseiche.pages.dev/sitemap.xml
