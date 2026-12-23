@@ -1,133 +1,109 @@
 ---
+import type { Lang } from '../data/site';
+
 interface Props {
-  lang?: 'en' | 'ro';
+  lang?: Lang;
 }
 
 const { lang = 'en' } = Astro.props;
+const ro = lang === 'ro';
+const base = ro ? '/ro/' : '/';
 
-const isRomanian = lang === 'ro';
+const navItems = [
+  { id: 'projects', label: ro ? 'Proiecte' : 'Projects' },
+  { id: 'experience', label: ro ? 'Experiență' : 'Experience' },
+  { id: 'expertise', label: ro ? 'Competențe' : 'Expertise' },
+  { id: 'contact', label: 'Contact' },
+];
 
-const navItems = isRomanian ? [
-  { href: '/ro/', label: 'Acasă' },
-  { href: '/ro/#services', label: 'Servicii' },
-  { href: '/ro/#work', label: 'Experiență' },
-  { href: '/ro/#contact', label: 'Contact' },
-] : [
-  { href: '/', label: 'Home' },
-  { href: '/#services', label: 'Services' },
-  { href: '/#work', label: 'Experience' },
-  { href: '/#contact', label: 'Contact' },
+const languages = [
+  { code: 'en', label: 'EN', href: '/', name: 'English' },
+  { code: 'ro', label: 'RO', href: '/ro/', name: 'Română' },
 ];
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-divider">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-    <!-- Logo -->
-    <a href={lang === 'en' ? '/' : '/ro/'} class="flex items-center gap-3 group">
-      <div class="text-5xl font-serif font-bold text-navy-text tracking-tighter leading-none">
-        CS
-      </div>
-      <div class="flex flex-col">
-        <div class="text-sm font-sans font-semibold text-navy-text leading-tight">
-          CRINA SEICHE
-        </div>
-        <div class="text-xs font-sans font-normal text-text-tertiary leading-tight">
-          SENIOR SOFTWARE ENGINEER
-        </div>
-      </div>
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-divider">
+  <nav class="container-page h-[72px] flex items-center justify-between" aria-label={ro ? 'Navigare principală' : 'Main navigation'}>
+    <a href={base} class="flex items-center gap-3" aria-label={ro ? 'Crina Seiche, pagina principală' : 'Crina Seiche, home'}>
+      <span class="font-serif font-semibold text-[2.25rem] leading-none tracking-tight text-navy-text" aria-hidden="true">CS</span>
+      <span class="hidden sm:block text-[13px] leading-tight">
+        <span class="block font-semibold text-navy-text">CRINA SEICHE</span>
+        <span class="block text-text-tertiary">Senior Software Engineer</span>
+      </span>
     </a>
 
-    <!-- Desktop Nav -->
-    <div class="hidden md:flex items-center space-x-8">
-      {navItems.map(item => (
-        <a href={item.href} class="text-sm font-sans font-normal text-navy-text hover:text-accent transition-colors tracking-wide uppercase">
-          {item.label}
-        </a>
+    <ul class="hidden lg:flex items-center gap-9 text-[13px] tracking-[0.08em] uppercase">
+      {navItems.map((item) => (
+        <li><a href={`${base}#${item.id}`} class="text-navy-text hover:text-ink py-2">{item.label}</a></li>
       ))}
-    </div>
+    </ul>
 
-    <!-- Language Switcher & Mobile Menu Button -->
-    <div class="flex items-center space-x-4">
-      <div class="hidden sm:flex items-center space-x-2 text-sm font-sans font-normal">
-        <button
-          data-lang-switch={lang === 'en' ? 'ro' : 'en'}
-          class="px-2 py-1 rounded transition-colors hover:text-accent uppercase tracking-wide"
-          aria-label={lang === 'en' ? 'Switch to Romanian' : 'Switch to English'}
-        >
-          {lang === 'en' ? 'EN' : 'RO'}
-        </button>
-        <span class="text-divider">|</span>
-        <button
-          data-lang-switch={lang === 'en' ? 'ro' : 'en'}
-          class="px-2 py-1 rounded text-text-tertiary hover:text-accent transition-colors uppercase tracking-wide"
-          aria-label={lang === 'en' ? 'Switch to Romanian' : 'Switch to English'}
-        >
-          {lang === 'en' ? 'RO' : 'EN'}
-        </button>
-      </div>
+    <div class="flex items-center gap-2">
+      <ul class="flex items-center text-[13px]" aria-label={ro ? 'Limbă' : 'Language'}>
+        {languages.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              hreflang={l.code}
+              lang={l.code}
+              aria-current={l.code === lang ? 'true' : undefined}
+              aria-label={l.name}
+              class:list={[
+                'px-2.5 py-2 rounded tracking-wide',
+                l.code === lang ? 'font-semibold text-navy-text' : 'text-text-tertiary hover:text-ink',
+              ]}
+            >{l.label}</a>
+          </li>
+        ))}
+      </ul>
 
-      <!-- Mobile Menu Button -->
       <button
-        id="mobile-menu-btn"
-        class="md:hidden p-2 rounded hover:bg-light-bg transition-colors"
-        aria-label="Toggle menu"
+        type="button"
+        id="menu-toggle"
+        class="lg:hidden ml-1 p-2.5 -mr-2.5 rounded text-navy-text hover:bg-light-bg"
         aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-label-open={ro ? 'Deschide meniul' : 'Open menu'}
+        data-label-close={ro ? 'Închide meniul' : 'Close menu'}
+        aria-label={ro ? 'Deschide meniul' : 'Open menu'}
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
+        <svg class="w-6 h-6 icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg class="w-6 h-6 icon-close hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>
-  </div>
+  </nav>
 
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-divider">
-    <div class="px-4 py-3 space-y-3">
-      {navItems.map(item => (
-        <a href={item.href} class="block text-sm font-sans font-normal text-navy-text hover:text-accent transition-colors py-2 uppercase tracking-wide">
-          {item.label}
-        </a>
+  <div id="mobile-menu" class="lg:hidden hidden border-t border-divider bg-white">
+    <ul class="container-page py-3">
+      {navItems.map((item) => (
+        <li><a href={`${base}#${item.id}`} class="block py-3.5 text-[15px] tracking-[0.06em] uppercase text-navy-text hover:text-ink border-b border-divider last:border-b-0">{item.label}</a></li>
       ))}
-
-      <!-- Mobile Language Switcher -->
-      <div class="pt-3 border-t border-divider mt-3 flex items-center space-x-2 text-sm font-sans font-normal">
-        <button
-          data-lang-switch={lang === 'en' ? 'ro' : 'en'}
-          class="px-2 py-1 rounded transition-colors hover:text-accent uppercase tracking-wide"
-          aria-label={lang === 'en' ? 'Switch to Romanian' : 'Switch to English'}
-        >
-          {lang === 'en' ? 'EN' : 'RO'}
-        </button>
-        <span class="text-divider">|</span>
-        <button
-          data-lang-switch={lang === 'en' ? 'ro' : 'en'}
-          class="px-2 py-1 rounded text-text-tertiary hover:text-accent transition-colors uppercase tracking-wide"
-          aria-label={lang === 'en' ? 'Switch to Romanian' : 'Switch to English'}
-        >
-          {lang === 'en' ? 'RO' : 'EN'}
-        </button>
-      </div>
-    </div>
+    </ul>
   </div>
-</nav>
+</header>
 
 <script>
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
 
-  if (mobileMenuBtn && mobileMenu) {
-    mobileMenuBtn.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.contains('hidden');
-      mobileMenu.classList.toggle('hidden');
-      mobileMenuBtn.setAttribute('aria-expanded', !isOpen);
-    });
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle('hidden', !open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
+      toggle.querySelector('.icon-open')?.classList.toggle('hidden', open);
+      toggle.querySelector('.icon-close')?.classList.toggle('hidden', !open);
+    };
 
-    const links = mobileMenu.querySelectorAll('a');
-    links.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      });
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
     });
+    // Close when resizing to desktop layout
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setOpen(false));
   }
 </script>

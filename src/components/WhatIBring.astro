@@ -1,0 +1,70 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const ro = lang === 'ro';
+
+const c = ro
+  ? {
+      eyebrow: 'Ce aduc într-o echipă',
+      title: 'Ce aduc într-o echipă',
+      pillars: [
+        {
+          title: 'Sisteme de business complexe și integrări',
+          text: 'Facturare cu reguli de asigurare, plafoane de participare și facturare recurentă; integrări REST cu furnizori externi de facturare (JWT, procesare în loturi, urmărirea statusului, alerte); platforme de recrutare cu trafic mare și căutare semantică.',
+        },
+        {
+          title: 'Modernizare și arhitectură',
+          text: 'Mentenanța unei platforme extinse în PHP 5.3, în paralel cu microservicii PHP 8; o migrare Phalcon → Laravel realizată independent și verificată endpoint cu endpoint; un serviciu de locații mutat într-un microserviciu cu bază de date proprie, ca să poată fi refolosit de o a doua aplicație.',
+        },
+        {
+          title: 'Leadership tehnic și responsabilitate',
+          text: 'Technical Team Lead pentru cinci developeri, apoi coordonarea unei echipe mixte de șase oameni. Certified ScrumMaster, obișnuită să lucrez direct cu clienții la cerințe și estimări și să preiau depanarea problemelor din producție.',
+        },
+      ],
+      howLabel: 'Cum lucrez:',
+      how: 'teste și verificări automate în CI încă de la început, decizii documentate în ADR-uri și agenți AI care lucrează după reguli scrise: specificații și planuri aprobate înainte de implementare, permisiuni și hook-uri care blochează acțiunile riscante (rollback-uri, apeluri plătite neaprobate, expunerea secretelor) și review independent. Fiecare modificare generată e verificată de mine înainte de merge.',
+    }
+  : {
+      eyebrow: 'What I bring',
+      title: 'What I bring',
+      pillars: [
+        {
+          title: 'Complex Business Systems & Integrations',
+          text: 'Billing with insurance rules, participation limits and recurring invoicing; REST integrations with external billing providers (JWT, batch processing, status tracking, alerts); high-traffic job boards with semantic search.',
+        },
+        {
+          title: 'Legacy Modernization & Architecture',
+          text: 'Maintaining a large PHP 5.3 platform alongside PHP 8 microservices; an independent Phalcon → Laravel migration verified endpoint by endpoint; a location service moved into its own microservice and database so a second application could reuse it.',
+        },
+        {
+          title: 'Technical Leadership & Ownership',
+          text: 'Technical Team Lead for five developers, later leading a cross-functional team of six. Certified ScrumMaster, used to working directly with clients on requirements and estimates, and to owning production troubleshooting.',
+        },
+      ],
+      howLabel: 'How I work:',
+      how: 'tests and CI quality gates from the start, decisions recorded as ADRs, and AI agents that work under written rules: approved specifications and plans before implementation, permissions and hooks that block risky actions (rollbacks, unapproved paid API calls, secret exposure), and independent review. I verify every generated change before it is merged.',
+    };
+---
+
+<section id="about" class="bg-light-bg border-y border-divider" aria-labelledby="bring-title">
+  <div class="container-page py-16 md:py-20">
+    <p class="eyebrow">{c.eyebrow}</p>
+    <h2 id="bring-title" class="sr-only">{c.title}</h2>
+    <div class="mt-8 grid md:grid-cols-3 gap-8 md:gap-10">
+      {c.pillars.map((p) => (
+        <div class="border-t-2 border-accent pt-5">
+          <h3 class="font-serif font-semibold text-[1.5rem] leading-snug text-navy-text">{p.title}</h3>
+          <p class="mt-3 text-[15px] leading-relaxed text-text-secondary">{p.text}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-10 text-[15px] leading-relaxed text-text-secondary max-w-[860px]">
+      <span class="font-semibold text-navy-text">{c.howLabel}</span> {c.how}
+    </p>
+  </div>
+</section>

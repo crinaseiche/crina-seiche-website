@@ -1,74 +1,80 @@
 ---
 import '../styles/global.css';
+import { site, type Lang } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
-  lang?: 'en' | 'ro';
-  canonical?: string;
+  lang?: Lang;
 }
 
 const {
-  title = 'Crina Seiche - Web Developer',
-  description = 'Web developer specializing in PHP, Laravel, and client communication. Building reliable solutions.',
+  title = 'Crina Seiche · Senior Software Engineer (PHP, Laravel, Symfony)',
+  description = 'Senior software engineer with over a decade of commercial PHP experience in Laravel and Symfony: APIs, microservices, integrations and legacy modernization, with AI-assisted and agentic development workflows.',
   lang = 'en',
-  canonical
 } = Astro.props;
 
-const isRomanian = lang === 'ro';
-const otherLang = isRomanian ? 'en' : 'ro';
-const baseUrl = 'https://crinaseiche.pages.dev';
-const currentUrl = lang === 'ro' ? `${baseUrl}/ro/` : `${baseUrl}/`;
-const otherUrl = lang === 'ro' ? `${baseUrl}/` : `${baseUrl}/ro/`;
-const finalCanonical = canonical || currentUrl;
+const urls = { en: `${site.url}/`, ro: `${site.url}/ro/` };
+const canonical = urls[lang];
+const ogImage = new URL(site.ogImage, site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: canonical,
+  image: ogImage,
+  jobTitle: 'Senior Software Engineer',
+  address: { '@type': 'PostalAddress', addressLocality: 'Oradea', addressCountry: 'RO' },
+  sameAs: [site.github, site.linkedin],
+  knowsAbout: ['PHP', 'Laravel', 'Symfony', 'REST APIs', 'Microservices', 'Legacy modernization', 'Healthcare billing', 'AI-assisted development', 'Agentic development'],
+  knowsLanguage: ['ro', 'en'],
+};
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={finalCanonical} />
-    <link rel="alternate" hreflang={lang} href={currentUrl} />
-    <link rel="alternate" hreflang={otherLang} href={otherUrl} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={urls.en} />
+    <link rel="alternate" hreflang="ro" href={urls.ro} />
+    <link rel="alternate" hreflang="x-default" href={urls.en} />
 
-    <!-- Open Graph / Social Media -->
-    <meta property="og:url" content={finalCanonical} />
-    <meta property="og:type" content="website" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Crina Seiche, Senior Software Engineer: PHP, Laravel, Symfony, AI-assisted and agentic development" />
+    <meta property="og:locale" content={lang === 'ro' ? 'ro_RO' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'ro' ? 'en_US' : 'ro_RO'} />
+    <meta property="profile:first_name" content="Crina" />
+    <meta property="profile:last_name" content="Seiche" />
 
-    <title>{title}</title>
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body class="bg-white">
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
+  <body>
+    <a href="#main-content" class="skip-link">{lang === 'ro' ? 'Sari la conținut' : 'Skip to main content'}</a>
     <slot />
-
-    <script>
-      // Language switcher
-      const langSwitch = document.querySelectorAll('[data-lang-switch]');
-      langSwitch.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const targetLang = btn.getAttribute('data-lang-switch');
-          const currentPath = window.location.pathname;
-          let newPath;
-
-          if (targetLang === 'ro') {
-            // Switch to Romanian: prepend /ro/
-            newPath = currentPath === '/' ? '/ro/' : '/ro' + currentPath;
-          } else {
-            // Switch to English: remove /ro/ prefix
-            newPath = currentPath.replace(/^\/ro/, '') || '/';
-          }
-
-          window.location.href = newPath;
-        });
-      });
-    </script>
   </body>
 </html>

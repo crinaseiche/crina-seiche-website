@@ -2,23 +2,27 @@
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
+import WhatIBring from '../components/WhatIBring.astro';
+import Projects from '../components/Projects.astro';
 import Experience from '../components/Experience.astro';
+import Expertise from '../components/Expertise.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
 
 <Layout
-  title="Crina Seiche - Senior Software Engineer"
-  description="Web developer specializing in PHP and Laravel. I work closely with clients to understand their needs and build reliable solutions. Based in Oradea, Romania."
   lang="en"
+  title="Crina Seiche · Senior Software Engineer (PHP, Laravel, Symfony)"
+  description="Senior software engineer with over a decade of commercial PHP experience in Laravel and Symfony: APIs, microservices, integrations and legacy modernization, with AI-assisted and agentic development workflows. Based in Oradea, Romania; remote preferred."
 >
   <Navigation lang="en" />
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <Hero lang="en" />
-    <Services lang="en" />
+    <WhatIBring lang="en" />
+    <Projects lang="en" />
     <Experience lang="en" />
+    <Expertise lang="en" />
     <Contact lang="en" />
   </main>
 

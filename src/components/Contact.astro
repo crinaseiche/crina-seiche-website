@@ -1,53 +1,66 @@
 ---
+import { site, type Lang } from '../data/site';
+
 interface Props {
-  lang?: 'en' | 'ro';
+  lang?: Lang;
 }
 
 const { lang = 'en' } = Astro.props;
+const ro = lang === 'ro';
+const cv = site.cv[lang];
 
-const content = lang === 'ro' ? {
-  label: 'Contact',
-  heading: 'Hai să discutăm despre proiectul tău.',
-  description: 'Ai o idee de pus în practică, un site de care ai nevoie sau o aplicație care ar putea funcționa mai bine? Scrie-mi și vedem împreună cum te pot ajuta.',
-  buttonText: 'Hai să vorbim',
-  email: 'crina.seiche@gmail.com',
-  phone: '+40744878670',
-} : {
-  label: 'Contact',
-  heading: 'Let\'s talk about your project.',
-  description: 'Have an idea you want to bring to life, need a new website, or want to improve an existing application? Get in touch, and let\'s explore how I can help.',
-  buttonText: 'Let\'s Talk',
-  email: 'crina.seiche@gmail.com',
-  phone: '+40744878670',
-};
+const c = ro
+  ? {
+      eyebrow: 'Colaborare',
+      title: 'Căutați un Senior Software Engineer?',
+      text: 'Sunt disponibilă imediat pentru un post full-time sau un contract B2B pe termen lung. Prefer munca remote, dar sunt deschisă și la un regim hibrid sau la birou în Oradea, cu deplasări ocazionale.',
+      email: 'Scrie-mi un email',
+      cv: 'Descarcă CV',
+      phoneLabel: 'Telefon',
+      alsoEyebrow: 'Și în regim independent',
+      alsoTitle: 'Proiecte pentru firme',
+      alsoText: 'Site-uri de prezentare, funcționalități la comandă (programări online, formulare, integrări), precum și mentenanța și modernizarea aplicațiilor existente.',
+      alsoCta: 'Spune-mi despre proiect',
+      projectSubject: 'Propunere de proiect',
+    }
+  : {
+      eyebrow: 'Work with me',
+      title: 'Looking for a senior software engineer?',
+      text: 'I’m available immediately for full-time roles and long-term B2B contracts. Remote preferred; open to hybrid or on-site work in Oradea, with occasional business travel.',
+      email: 'Email me',
+      cv: 'Download CV',
+      phoneLabel: 'Phone',
+      alsoEyebrow: 'Also available',
+      alsoTitle: 'Independent projects for businesses',
+      alsoText: 'Business websites, custom features such as bookings, forms and integrations, and maintenance or modernization of existing applications.',
+      alsoCta: 'Discuss a project',
+      projectSubject: 'Project enquiry',
+    };
 ---
 
-<section id="contact" class="py-8 md:py-10 bg-white border-t border-divider mt-8 scroll-mt-28">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Label -->
-    <p class="text-xs font-semibold tracking-widest text-accent uppercase mb-3">
-      {content.label}
-    </p>
-
-    <!-- Contact Box -->
-    <div class="bg-accent/10 px-8 md:px-12 py-12 md:py-16 rounded-lg flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-      <!-- Text Content -->
-      <div class="flex-1">
-        <!-- Heading -->
-        <h2 class="text-3xl md:text-4xl font-serif font-semibold text-navy-text mb-3">
-          {content.heading}
-        </h2>
-
-        <!-- Description -->
-        <p class="text-sm md:text-base text-text-secondary">
-          {content.description}
-        </p>
+<section id="contact" class="bg-navy-text text-white" aria-labelledby="contact-title">
+  <div class="container-page py-16 md:py-24 grid lg:grid-cols-[3fr_2fr] gap-12">
+    <div>
+      <p class="text-[12px] tracking-[0.14em] uppercase font-semibold text-accent">{c.eyebrow}</p>
+      <h2 id="contact-title" class="mt-3 font-serif font-semibold text-[2.1rem] md:text-[2.5rem] leading-tight">{c.title}</h2>
+      <p class="mt-4 text-[17px] leading-relaxed text-[#d4d4d4] max-w-[560px]">{c.text}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={`mailto:${site.email}`} class="inline-flex px-6 py-3.5 rounded bg-white text-navy-text font-semibold text-[15px] hover:bg-lavender-soft">{c.email}</a>
+        {cv && <a href={cv} class="inline-flex px-6 py-3.5 rounded border-2 border-white font-semibold text-[15px] hover:bg-white hover:text-navy-text" type="application/pdf" hreflang="en" download="Crina_Seiche_CV.pdf">{c.cv} <span aria-hidden="true">&nbsp;↓</span></a>}
+        <a href={site.linkedin} class="inline-flex px-6 py-3.5 rounded border-2 border-[#6b6b6b] font-semibold text-[15px] hover:border-white" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> {ro ? '(se deschide într-o filă nouă)' : '(opens in a new tab)'}</span></a>
       </div>
+      <p class="mt-6 text-[14px] text-[#bdbdbd]">
+        <a href={`mailto:${site.email}`} class="hover:text-white underline underline-offset-4 decoration-[#6b6b6b]">{site.email}</a>
+        <span class="mx-2" aria-hidden="true">·</span>
+        <span class="sr-only">{c.phoneLabel}: </span><a href={`tel:${site.phone}`} class="hover:text-white underline underline-offset-4 decoration-[#6b6b6b]">{site.phoneDisplay}</a>
+      </p>
+    </div>
 
-      <!-- CTA Button -->
-      <a href={`mailto:${content.email}`} class="btn btn-primary inline-block whitespace-nowrap">
-        {content.buttonText}
-      </a>
+    <div class="rounded-xl border border-[#3a3a3a] p-7 self-start">
+      <p class="text-[12px] tracking-[0.14em] uppercase text-accent">{c.alsoEyebrow}</p>
+      <h3 class="mt-2 font-serif font-semibold text-[1.5rem]">{c.alsoTitle}</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-[#d4d4d4]">{c.alsoText}</p>
+      <a href={`mailto:${site.email}?subject=${encodeURIComponent(c.projectSubject)}`} class="mt-5 inline-block text-[15px] font-semibold text-accent underline underline-offset-4 hover:text-white">{c.alsoCta} <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
