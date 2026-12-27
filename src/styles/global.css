@@ -66,6 +66,10 @@
   }
 }
 
+.video-dialog::backdrop {
+  background: rgb(31 31 31 / 0.8);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

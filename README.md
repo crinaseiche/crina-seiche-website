@@ -25,13 +25,14 @@ Built with AI-augmented development using **Claude Code**, combining human direc
 ## 📋 Sections
 - **Hero** - Positioning, availability, working preferences, primary actions
 - **What I Bring** - Domain, modernization and leadership pillars, plus how I work
-- **Selected Engineering Projects** - Charging Station Manager, DayNest, Findora
+- **Selected Engineering Projects** - DayNest, Charging Station Manager, Findora
 - **Experience** - Condensed timeline, education, certifications, languages
 - **Technical Expertise** - Compact grouped skills
 - **Work With Me & Contact** - Roles and B2B contracts, plus independent business projects
 
 ## ✏️ Content
-- **Projects:** edit `src/data/projects.ts`. Media (`image`, `architecture`, `extraction`, `modules`) and links (`github`, `ci`, `demoVideo`, `caseStudy`) are optional; a card renders only what is set. Add only verified functionality and metrics.
+- **Projects:** edit `src/data/projects.ts`. Media (`image`, `video`, `architecture`, `extraction`) and links (`github`, `ci`, `demoVideo`, `caseStudy`) are optional; a card renders only what is set. Add only verified functionality and metrics.
+- **Project videos:** self-hosted in `public/videos/` (Cloudflare Pages limit: 25 MiB per file). `functions/videos/` adds the byte-range responses that Safari needs.
 - **CV download:** disabled until an approved PDF exists. Copy the PDF into `public/` and set `cv.en` / `cv.ro` in `src/data/site.ts` (e.g. `'/Crina_Seiche_CV.pdf'`). The "Download CV" buttons then appear in the hero, experience and contact sections.
 - **Open Graph image:** `public/og-image.png` (1200×630).
 

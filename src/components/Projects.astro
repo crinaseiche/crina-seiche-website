@@ -3,6 +3,7 @@ import { projects } from '../data/projects';
 import type { Lang } from '../data/site';
 import { icons } from '../data/icons';
 import ProjectMedia from './ProjectMedia.astro';
+import ProjectVideo from './ProjectVideo.astro';
 
 interface Props {
   lang?: Lang;
@@ -56,7 +57,7 @@ const odd = projects.length % 2 === 1;
       ].filter(Boolean) as { href: string; label: string; external: boolean; play?: boolean }[];
 
       return (
-        <li class:list={['flex', wide && 'md:col-span-2 lg:col-span-1']}>
+        <li id={p.id} class:list={['flex scroll-mt-24', wide && 'md:col-span-2 lg:col-span-1']}>
           <article
             class:list={['w-full border border-divider rounded-xl overflow-hidden flex flex-col bg-white', wide && 'md:flex-row lg:flex-col']}
             aria-labelledby={`project-${p.id}`}
@@ -65,11 +66,11 @@ const odd = projects.length % 2 === 1;
               <div
                 class:list={[
                   'relative sm:aspect-[16/10] bg-lavender-bg border-b border-divider overflow-hidden',
-                  p.media.type === 'architecture' ? 'aspect-[5/6]' : 'aspect-[4/3]',
+                  { architecture: 'aspect-[5/6]', video: 'aspect-video', image: 'aspect-[4/3]', extraction: 'aspect-[4/3]' }[p.media.type],
                   wide && 'md:w-1/2 md:shrink-0 md:aspect-auto md:min-h-[280px] md:border-b-0 md:border-r lg:w-full lg:aspect-[16/10] lg:min-h-0 lg:border-r-0 lg:border-b',
                 ]}
               >
-                <ProjectMedia media={p.media} lang={lang} name={p.name} />
+                <ProjectMedia id={p.id} media={p.media} lang={lang} name={p.name} />
               </div>
             )}
 
@@ -94,9 +95,16 @@ const odd = projects.length % 2 === 1;
                 <span class="sr-only">{ro ? 'Tehnologii: ' : 'Technologies: '}</span>{p.tech.join(' · ')}
               </p>
 
-              {links.length > 0 && (
+              {(links.length > 0 || p.media?.type === 'video') && (
                 <div class="mt-auto pt-5">
                   <div class="pt-4 border-t border-divider flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
+                    {p.media?.type === 'video' && (
+                      <button type="button" data-video-open={`video-${p.id}`} class="text-link inline-flex items-center gap-1.5">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current" aria-hidden="true"><path d={icons.play} /></svg>
+                        {c.demo}
+                        <span class="sr-only">{p.name}</span>
+                      </button>
+                    )}
                     {links.map((l) => (
                       <a
                         href={l.href}
@@ -114,8 +122,34 @@ const odd = projects.length % 2 === 1;
               )}
             </div>
           </article>
+          {p.media?.type === 'video' && <ProjectVideo id={p.id} name={p.name} media={p.media} lang={lang} />}
         </li>
       );
     })}
   </ul>
 </section>
+
+<script>
+  // Direct links to a card (e.g. /#daynest): web fonts and images change the page height while the
+  // browser is still scrolling, so it can stop short. Until the layout settles, jump without the
+  // smooth-scroll animation and re-align whenever the height changes.
+  const id = decodeURIComponent(location.hash.slice(1));
+  const card = id && document.querySelector(`#projects li[id="${CSS.escape(id)}"]`);
+  const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+
+  if (card && entry?.type === 'navigate') {
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => card.scrollIntoView());
+    const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const stop = () => {
+      observer.disconnect();
+      root.style.scrollBehavior = '';
+      events.forEach((name) => window.removeEventListener(name, stop));
+    };
+
+    root.style.scrollBehavior = 'auto';
+    observer.observe(document.body);
+    events.forEach((name) => window.addEventListener(name, stop, { passive: true })); // never fight the visitor
+    window.addEventListener('load', () => setTimeout(stop, 2500));
+  }
+</script>

@@ -1,21 +1,23 @@
 import type { ImageMetadata } from 'astro';
 import type { Localized } from './site';
+import daynestPoster from '../assets/daynest-poster.jpg';
 
 /**
  * Selected Engineering Projects.
  *
  * Every visual and every action is optional: a card renders only what is set.
- * - media:     'image' (a real screenshot from src/assets), or a built-in diagram
- *              ('architecture' | 'extraction' | 'modules') that is based on verified functionality.
+ * - media:     'image' (a real screenshot from src/assets), 'video' (a poster that
+ *              opens the self-hosted file from public/videos in a dialog), or a built-in diagram
+ *              ('architecture' | 'extraction') that is based on verified functionality.
  * - links:     github, ci, demoVideo (external URL), caseStudy (internal page). Omit what does not exist.
  *
  * Do not add placeholder content, unverified features or metrics.
  */
 export type ProjectMedia =
   | { type: 'image'; src: ImageMetadata; alt: Localized }
+  | { type: 'video'; src: string; poster: ImageMetadata; duration: string; transcript: Localized[] }
   | { type: 'architecture' }
-  | { type: 'extraction' }
-  | { type: 'modules' };
+  | { type: 'extraction' };
 
 export type ProjectLinks = {
   github?: string;
@@ -39,6 +41,45 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'daynest',
+    name: 'DayNest',
+    year: '2026',
+    tagline: { en: 'Family routine app', ro: 'Aplicație pentru rutina familiei' },
+    status: { en: 'v2.0.0', ro: 'v2.0.0' },
+    summary: {
+      en: 'Full-stack Laravel and React app, in English and Romanian. Parents plan routines, calendar, meals and rewards; children follow their day on a linked tablet or phone, with picture cards or a checklist.',
+      ro: 'Aplicație full-stack Laravel și React, în română și engleză. Părinții planifică rutinele, calendarul, mesele și recompensele, iar copiii își urmează ziua pe o tabletă sau un telefon asociat, cu imagini sau cu o listă de sarcini.',
+    },
+    highlights: [
+      { en: 'Append-only points ledger enforced by PostgreSQL triggers', ro: 'Registru de puncte append-only, impus prin triggere PostgreSQL' },
+      {
+        en: 'Row locks and idempotency keys: concurrent approvals spend points once',
+        ro: 'Blocări pe rând și idempotență: aprobările simultane consumă punctele o singură dată',
+      },
+      {
+        en: 'Device pairing with single-use codes, no child passwords',
+        ro: 'Dispozitive asociate prin coduri de unică folosință, fără parole pentru copii',
+      },
+      { en: '370 PHPUnit, 35 Vitest and 104 Playwright tests in CI', ro: '370 de teste PHPUnit, 35 Vitest și 104 Playwright în CI' },
+    ],
+    tech: ['Laravel 13', 'Inertia.js', 'React 19', 'TypeScript', 'PostgreSQL 18'],
+    media: {
+      type: 'video',
+      src: '/videos/DayNest-demo-web-1080p.mp4',
+      poster: daynestPoster,
+      duration: '1:14',
+      transcript: [
+        { en: 'The video has music and app sounds, but no narration. Its on-screen captions are in English.', ro: 'Filmul are muzică și sunetele aplicației, fără narațiune. Textele de pe ecran sunt în engleză.' },
+        { en: 'Picture mode, age 5: on a shared tablet, Ilinca picks her bird and marks one picture card as done. Her bird hops to the next star.', ro: 'Modul cu imagini, 5 ani: pe tableta comună, Ilinca își alege pasărea și bifează un cartonaș cu imagine. Pasărea sare la steaua următoare.' },
+        { en: 'Reader mode, age 9: on his phone, Tudor finishes his morning checklist and earns stars. Each task also adds a twig to the shared family nest.', ro: 'Modul pentru cititori, 9 ani: pe telefonul lui, Tudor își termină lista de dimineață și primește stele. Fiecare sarcină adaugă și o crenguță la cuibul familiei.' },
+        { en: 'Wishes: Tudor asks for a reward, a parent approves it on another phone, and thirty stars are spent exactly once.', ro: 'Dorințe: Tudor cere o recompensă, un părinte o aprobă de pe alt telefon, iar cele treizeci de stele se consumă o singură dată.' },
+        { en: 'The parent’s Today page shows routines, calendar, meals and the nest, first in English, then in Romanian.', ro: 'Pagina „Azi” a părintelui arată rutinele, calendarul, mesele și cuibul, întâi în engleză, apoi în română.' },
+        { en: 'Engineering: append-only PostgreSQL ledger, approvals processed exactly once, paired devices, and 370 PHPUnit, 35 Vitest and 104 Playwright tests.', ro: 'Partea tehnică: registru PostgreSQL append-only, aprobări procesate exact o dată, dispozitive asociate și 370 de teste PHPUnit, 35 Vitest și 104 Playwright.' },
+        { en: 'Closing card: Crina Seiche, Senior Software Engineer. Built with Claude Code as an AI pair programmer.', ro: 'Final: Crina Seiche, Senior Software Engineer. Realizat cu Claude Code ca partener AI de programare.' },
+      ],
+    },
+  },
+  {
     id: 'charging-station-manager',
     name: 'Charging Station Manager',
     year: '2026',
@@ -61,23 +102,6 @@ export const projects: Project[] = [
       github: 'https://github.com/crinaseiche/charging-station-manager',
       ci: 'https://github.com/crinaseiche/charging-station-manager/actions',
     },
-  },
-  {
-    id: 'daynest',
-    name: 'DayNest',
-    year: '2026',
-    tagline: { en: 'Family organizer', ro: 'Organizator pentru familie' },
-    summary: {
-      en: 'Full-stack Laravel and React app for families: routines with per-member checklists, a Today dashboard in the family’s timezone, a shared calendar, meal planning and points-based rewards.',
-      ro: 'Aplicație full-stack Laravel și React pentru familii: rutine cu liste zilnice pentru fiecare membru, panoul „Azi” calculat în fusul orar al familiei, calendar comun, planificarea meselor și recompense pe bază de puncte.',
-    },
-    highlights: [
-      { en: 'Append-only points ledger enforced by PostgreSQL triggers', ro: 'Registru de puncte append-only, impus prin triggere PostgreSQL' },
-      { en: 'Row locks and idempotency keys, tested with concurrent sessions', ro: 'Blocări pe rând și chei de idempotență, testate cu sesiuni concurente' },
-      { en: '201 PHPUnit tests · dependency audits in CI', ro: '201 teste PHPUnit · audit al dependențelor în CI' },
-    ],
-    tech: ['Laravel 13', 'Inertia.js', 'React 19', 'TypeScript', 'PostgreSQL 18'],
-    media: { type: 'modules' },
   },
   {
     id: 'findora',
