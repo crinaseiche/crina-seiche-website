@@ -32,7 +32,7 @@ Built with AI-augmented development using **Claude Code**, combining human direc
 
 ## ✏️ Content
 - **Projects:** edit `src/data/projects.ts`. Media (`image`, `video`, `architecture`, `extraction`) and links (`github`, `ci`, `demoVideo`, `caseStudy`) are optional; a card renders only what is set. Add only verified functionality and metrics.
-- **Project videos:** self-hosted in `public/videos/` (Cloudflare Pages limit: 25 MiB per file).
+- **Project videos:** self-hosted in `public/videos/` (Cloudflare Pages limit: 25 MiB per file). `functions/videos/` adds the byte-range responses that Safari needs.
 - **CV download:** disabled until an approved PDF exists. Copy the PDF into `public/` and set `cv.en` / `cv.ro` in `src/data/site.ts` (e.g. `'/Crina_Seiche_CV.pdf'`). The "Download CV" buttons then appear in the hero, experience and contact sections.
 - **Open Graph image:** `public/og-image.png` (1200×630).
 
