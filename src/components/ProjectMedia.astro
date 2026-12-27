@@ -2,29 +2,17 @@
 import { Image } from 'astro:assets';
 import type { ProjectMedia } from '../data/projects';
 import type { Lang } from '../data/site';
+import { icons } from '../data/icons';
 
 interface Props {
+  id: string;
   media: ProjectMedia;
   lang: Lang;
   name: string;
 }
 
-const { media, lang, name } = Astro.props;
+const { id, media, lang, name } = Astro.props;
 const ro = lang === 'ro';
-
-const modules = ro
-  ? [
-      { title: 'Rutine', text: 'sarcini zilnice pe membru' },
-      { title: 'Calendar', text: 'vedere săptămânală comună' },
-      { title: 'Mese', text: 'planificator săptămânal' },
-      { title: 'Recompense', text: 'registru de puncte' },
-    ]
-  : [
-      { title: 'Routines', text: 'daily checklist per member' },
-      { title: 'Calendar', text: 'shared week view' },
-      { title: 'Meals', text: 'weekly planner' },
-      { title: 'Rewards', text: 'points ledger' },
-    ];
 ---
 
 {media.type === 'image' && (
@@ -123,19 +111,19 @@ const modules = ro
   </figure>
 )}
 
-{media.type === 'modules' && (
-  <figure class="absolute inset-0 p-4 flex flex-col justify-center">
-    <figcaption class="sr-only">{ro ? `Module ${name}: ${modules.map((m) => m.title).join(', ')}, plus dashboard-ul „Azi”.` : `${name} modules: ${modules.map((m) => m.title).join(', ')}, plus the Today dashboard.`}</figcaption>
-    <div class="rounded-md bg-white border border-lavender-soft px-3 py-1.5 text-[11px] font-semibold text-navy-text flex items-center justify-between" aria-hidden="true">
-      <span>{ro ? 'Azi' : 'Today'}</span><span class="hidden min-[400px]:inline text-text-tertiary font-normal">{ro ? 'progres pe membru · evenimente · mese' : 'progress per member · events · meals'}</span>
-    </div>
-    <div class="mt-2 grid grid-cols-2 gap-2" aria-hidden="true">
-      {modules.map((m) => (
-        <div class="rounded-md bg-white border border-lavender-soft px-3 py-2">
-          <div class="text-[12px] font-semibold text-navy-text">{m.title}</div>
-          <div class="text-[11px] text-text-tertiary">{m.text}</div>
-        </div>
-      ))}
-    </div>
-  </figure>
+{media.type === 'video' && (
+  <button
+    type="button"
+    data-video-open={`video-${id}`}
+    aria-label={ro ? `Redă demo-ul ${name} (${media.duration})` : `Play the ${name} demo video (${media.duration})`}
+    class="group absolute inset-0 w-full h-full bg-[#f3ebdf] focus-visible:!outline-offset-[-4px]"
+  >
+    <Image src={media.poster} alt="" widths={[400, 800, 1200]} sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw" class="absolute inset-0 w-full h-full object-contain" />
+    <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+      <span class="flex items-center justify-center w-16 h-16 rounded-full bg-navy-text text-white border-2 border-white shadow-lg transition-colors group-hover:bg-ink">
+        <svg viewBox="0 0 24 24" class="w-8 h-8 fill-current"><path d={icons.play} /></svg>
+      </span>
+    </span>
+    <span class="absolute right-3 bottom-3 rounded bg-navy-text px-2 py-1 text-[12px] font-semibold leading-none text-white" aria-hidden="true">{media.duration}</span>
+  </button>
 )}
